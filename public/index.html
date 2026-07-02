@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SETDA - Website CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Auth Container -->
+  <div id="authContainer" class="container">
+    <div class="auth-box">
+      <h1>SETDA</h1>
+      <p class="subtitle">Website CRUD Multi-User</p>
+      
+      <div class="auth-toggle">
+        <button id="loginBtn" class="toggle-btn active">Login</button>
+        <button id="registerBtn" class="toggle-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p id="loginError" class="error-message"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+        <p id="regError" class="error-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Container -->
+  <div id="appContainer" class="container" style="display: none;">
+    <header class="header">
+      <div class="header-content">
+        <h1>SETDA</h1>
+        <div class="header-right">
+          <span id="userDisplay" class="user-info"></span>
+          <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h3>Menu</h3>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">Total Item</span>
+            <span id="totalItems" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Aktif</span>
+            <span id="activeItems" class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- Add Item Form -->
+        <section class="add-item-section">
+          <h2>Tambah Item Baru</h2>
+          <form id="addItemForm" class="item-form">
+            <div class="form-group">
+              <label for="itemTitle">Judul</label>
+              <input type="text" id="itemTitle" placeholder="Masukkan judul..." required>
+            </div>
+            <div class="form-group">
+              <label for="itemDescription">Deskripsi</label>
+              <textarea id="itemDescription" placeholder="Masukkan deskripsi..." rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Tambah Item</button>
+            <p id="addError" class="error-message"></p>
+          </form>
+        </section>
+
+        <!-- Items List -->
+        <section class="items-section">
+          <h2>Daftar Item</h2>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="active">Aktif</button>
+            <button class="filter-btn" data-filter="completed">Selesai</button>
+          </div>
+          <div id="itemsList" class="items-list">
+            <p class="empty-message">Tidak ada item. Buat item baru!</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Item</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="editForm" class="item-form">
+        <input type="hidden" id="editItemId">
+        <div class="form-group">
+          <label for="editTitle">Judul</label>
+          <input type="text" id="editTitle" required>
+        </div>
+        <div class="form-group">
+          <label for="editDescription">Deskripsi</label>
+          <textarea id="editDescription" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select id="editStatus">
+            <option value="active">Aktif</option>
+            <option value="completed">Selesai</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Batal</button>
+        </div>
+        <p id="editError" class="error-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
